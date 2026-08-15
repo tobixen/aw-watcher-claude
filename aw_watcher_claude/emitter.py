@@ -9,7 +9,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from typing import Optional
 
-from .events import TOOL, TOOL_EVENT_TYPE, TURN, TURN_EVENT_TYPE, EmittedEvent
+from .events import TOOL, TOOL_EVENT_TYPE, TURN, TURN_EVENT_TYPE
 from .state import State
 
 logger = logging.getLogger(__name__)

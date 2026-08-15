@@ -7,7 +7,6 @@ from typing import Any, Optional
 
 from .config import Settings
 from .discovery import project_name
-from .events import EmittedEvent
 from .schema import Kind, classify, parse_ts
 from .tools import ToolPairer
 from .turns import OpenTurn, TurnBuilder

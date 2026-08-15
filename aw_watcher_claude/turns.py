@@ -25,14 +25,14 @@ from __future__ import annotations
 import hashlib
 import re
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta
+from datetime import datetime
 from typing import Any, Optional
 
 from . import PARSER_VERSION
 from .config import Settings
 from .discovery import project_name
 from .events import TURN, EmittedEvent, clamp, iso
-from .schema import Kind, classify, get, is_api_error, message_text, parse_ts
+from .schema import Kind, get, is_api_error, message_text, parse_ts
 from .usage import UsageAccumulator
 
 _NOTIFICATION_TAGS = ("task-id", "tool-use-id", "status")
@@ -426,7 +426,3 @@ def _parse_notification(text: str) -> dict:
         if match:
             out[tag.replace("-", "_")] = match.group(1).strip()[:120]
     return out
-
-
-def stale_after(settings: Settings) -> timedelta:
-    return timedelta(seconds=settings.max_gap)
