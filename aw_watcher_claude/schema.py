@@ -106,6 +106,9 @@ def classify(obj: Any) -> Kind:
     line_type = obj.get("type")
 
     if line_type == "user":
+        if get(obj, "origin", "kind") == "peer":
+            # A message from a subagent. Flagged isMeta, yet it starts a turn.
+            return Kind.NOTIFICATION
         if obj.get("isMeta") is True:
             return Kind.BOOKKEEPING
         if obj.get("toolUseResult") is not None:

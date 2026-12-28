@@ -8,6 +8,7 @@ from conftest import (
     compact,
     interrupt,
     notification,
+    peer,
     prompt,
     tool_result,
     tool_use,
@@ -191,3 +192,15 @@ def test_unknown_system_subtype_is_reported(settings):
     proc, events = run(settings, [prompt(0), line], flush_after=9_000)
     assert proc.unknown_types == {"system:future_thing": 1}
     assert turns(events)[0].data["outcome"] == "stalled"  # degraded, not wrong
+
+
+def test_a_message_from_a_subagent_starts_a_turn(settings):
+    """It is flagged isMeta, but Claude works on it, and a turn_duration follows."""
+    proc, events = run(settings, [prompt(0), turn_end(10, 9_000), peer(60), assistant(65, []), turn_end(90, 25_000)])
+    human, from_peer = turns(events)
+    assert proc.turns.orphaned_turn_ends == 0
+    assert human.duration == 10.0
+    assert from_peer.duration == 30.0
+    assert from_peer.data["active_ms"] == 25_000
+    assert from_peer.data["trigger"] == "peer"
+    assert "prompt" not in from_peer.data

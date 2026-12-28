@@ -57,7 +57,7 @@ class OpenTurn:
     effort: Optional[str] = None
     session_kind: Optional[str] = None
     model: Optional[str] = None
-    trigger: str = "human"  # human | command | task-notification
+    trigger: str = "human"  # human | command | task-notification | peer
     command: Optional[str] = None
     prompt_source: Optional[str] = None
     prompt: Optional[str] = None
@@ -240,7 +240,7 @@ class TurnBuilder:
             effort=obj.get("effort") if isinstance(obj.get("effort"), str) else None,
             session_kind=obj.get("sessionKind"),
             prompt_source=obj.get("promptSource"),
-            trigger="task-notification" if kind is Kind.NOTIFICATION else "human",
+            trigger=get(obj, "origin", "kind") if kind is Kind.NOTIFICATION else "human",
         )
 
         if kind is Kind.NOTIFICATION:

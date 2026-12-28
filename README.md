@@ -27,9 +27,9 @@ that issued them.
 - `duration` is **wall clock**. `active_ms` is Claude Code's own *engaged* time,
   which excludes waiting on permission prompts and runs as low as 6% of wall
   clock; `blocked_ms` is the difference. Use whichever you mean.
-- `trigger` is `human`, `command` (a `/compact`-style slash command) or
+- `trigger` is `human`, `command` (a `/compact`-style slash command),
   `task-notification` (a background task reporting back — real model work with
-  zero human effort). **Filter on `trigger == "human"` for planning**; the
+  zero human effort) or `peer` (a message from a subagent). **Filter on `trigger == "human"` for planning**; the
   others will skew any estimate.
 - `outcome` is `completed`, `interrupted`, `api_error` or `stalled`.
 - `confidence` is `exact` (closed by Claude Code's own turn-duration record),

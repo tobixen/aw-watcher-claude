@@ -71,6 +71,19 @@ def notification(at: float, prompt_id: str = "p1") -> dict:
     )
 
 
+def peer(at: float, prompt_id: str = "p1") -> dict:
+    """A message from a subagent, as Claude Code 2.1.346 writes it: flagged isMeta."""
+    return envelope(
+        at,
+        type="user",
+        message={"role": "user", "content": "Finished: all tests pass."},
+        isMeta=True,
+        origin={"kind": "peer", "from": "agent-1", "senderTaskId": "agent-1"},
+        promptSource="system",
+        promptId=prompt_id,
+    )
+
+
 def interrupt(at: float, prompt_id: str = "p1") -> dict:
     return envelope(
         at,
